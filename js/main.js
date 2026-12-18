@@ -120,6 +120,12 @@ function localizeLanguageOptions(locale) {
           "sr-Cyrl": "(кирилица)",
           sr: "(латиница)"
         },
+        bg: {
+          nl: "(включително фламандски)",
+          ro: "(Румъния и Молдова)",
+          "sr-Cyrl": "(кирилица)",
+          sr: "(латиница)"
+        },
         sr: {
           nl: "(uključujući flamanski)",
           ro: "(Rumunija i Moldavija)",
