@@ -442,6 +442,7 @@ const bsFull = {
 };
 const cnrFull = {
   ...bcsFull,
+  heroBottom: "· JEZIK · GLAS · SLIKA · KVALITET",
   navQuality: "Kontrola kvaliteta",
   qualityEyebrow: "PROVJERA KVALITETA",
   aboutText1: "Video Prevoditelj razvija se kao višejezični alat za obradu video-zapisa. Hrvatski je početna razvojna tačka, a dugoročni cilj je podrška različitim kombinacijama izvornih i ciljnih jezika.",
