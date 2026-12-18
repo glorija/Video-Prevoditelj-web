@@ -205,7 +205,7 @@ const csFull = makeGroupTwoLocale([
   "VÍCEJAZYČNÉ VIDEO · VE VÝVOJI","Každý jazyk.<br><span>Každé video.</span>",
   "Vyvíjíme nástroj, který umožní porozumět videu v jazyce podle vašeho výběru – díky překladu řeči, samostatným hlasům jednotlivých mluvčích, překladu textu v obraze a synchronizaci.",
   "Prozkoumat funkce","Jak to funguje","Z libovolného zdrojového jazyka do zvoleného cílového jazyka.",
-  "JAZYKOVÁ KONVERZE","ZDROJOVÝ JAZYK","CÍLOVÝ JAZYK","Vyberte jazykovou kombinaci",
+  "PŘEKLAD VIDEA","ZDROJOVÝ JAZYK","CÍLOVÝ JAZYK","Vyberte jazykovou kombinaci",
   "Uvedené jazyky jsou pouze příklady. Skutečná podpora bude záviset na dostupnosti kvalitních modelů pro každý jazyk.",
   "Překlad","Význam a kontext","Hlasy","Více mluvčích","Synchronizace","Řeč a obraz","JAZYK · HLAS · OBRAZ · KVALITA",
   "JEDEN NÁSTROJ · MNOHO JAZYKŮ","Video bez jazykových bariér.",
