@@ -1104,5 +1104,15 @@ Object.assign(window.videoPrevoditeljEuropeanTranslations, {
   fi: fiFull,
   et: etFull,
   lv: lvFull,
-  lt: ltFull
+  lt: ltFull,
+  nl: nlFull,
+  de: deFull,
+  pt: ptFull,
+  ga: gaFull,
+  mt: mtFull,
+  be: beFull,
+  tr: trFull,
+  es: esFull,
+  it: itFull,
+  fr: frFull
 });
