@@ -1116,3 +1116,7 @@ Object.assign(window.videoPrevoditeljEuropeanTranslations, {
   it: itFull,
   fr: frFull
 });
+
+
+window.videoPrevoditeljEuropeanTranslations.pl.siteTitle = "Video Prevoditelj — Każdy język. Każde wideo.";
+window.videoPrevoditeljEuropeanTranslations.uk.siteTitle = "Video Prevoditelj — Кожна мова. Кожне відео.";
