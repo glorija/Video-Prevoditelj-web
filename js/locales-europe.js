@@ -404,14 +404,19 @@ const mkFull = makeGroupTwoLocale([
   "Video Prevoditelj – повеќејазичен превод, синхронизација на гласот и обработка на видеа со поддршка за повеќе говорници."
 ]);
 
-const toSerbianCyrillic = (value) => String(value)
-  .replace(/Dž/g, "Џ").replace(/DŽ/g, "Џ").replace(/dž/g, "џ")
-  .replace(/Lj/g, "Љ").replace(/LJ/g, "Љ").replace(/lj/g, "љ")
-  .replace(/Nj/g, "Њ").replace(/NJ/g, "Њ").replace(/nj/g, "њ")
-  .replace(/[A-Za-zČĆĐŠŽčćđšž]/g, (char) => ({
-    A:"А",B:"Б",C:"Ц",Č:"Ч",Ć:"Ћ",D:"Д",Đ:"Ђ",E:"Е",F:"Ф",G:"Г",H:"Х",I:"И",J:"Ј",K:"К",L:"Л",M:"М",N:"Н",O:"О",P:"П",R:"Р",S:"С",Š:"Ш",T:"Т",U:"У",V:"В",Z:"З",Ž:"Ж",
-    a:"а",b:"б",c:"ц",č:"ч",ć:"ћ",d:"д",đ:"ђ",e:"е",f:"ф",g:"г",h:"х",i:"и",j:"ј",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",r:"р",s:"с",š:"ш",t:"т",u:"у",v:"в",z:"з",ž:"ж"
-  })[char] || char);
+const toSerbianCyrillic = (value) => {
+  const transliterateText = (text) => String(text)
+    .replace(/Dž/g, "Џ").replace(/DŽ/g, "Џ").replace(/dž/g, "џ")
+    .replace(/Lj/g, "Љ").replace(/LJ/g, "Љ").replace(/lj/g, "љ")
+    .replace(/Nj/g, "Њ").replace(/NJ/g, "Њ").replace(/nj/g, "њ")
+    .replace(/[A-Za-zČĆĐŠŽčćđšž]/g, (char) => ({
+      A:"А",B:"Б",C:"Ц",Č:"Ч",Ć:"Ћ",D:"Д",Đ:"Ђ",E:"Е",F:"Ф",G:"Г",H:"Х",I:"И",J:"Ј",K:"К",L:"Л",M:"М",N:"Н",O:"О",P:"П",R:"Р",S:"С",Š:"Ш",T:"Т",U:"У",V:"В",Z:"З",Ž:"Ж",
+      a:"а",b:"б",c:"ц",č:"ч",ć:"ћ",d:"д",đ:"ђ",e:"е",f:"ф",g:"г",h:"х",i:"и",j:"ј",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",r:"р",s:"с",š:"ш",t:"т",u:"у",v:"в",z:"з",ž:"ж"
+    })[char] || char);
+  return String(value).split(/(<[^>]*>)/g).map((part) =>
+    part.startsWith("<") && part.endsWith(">") ? part : transliterateText(part)
+  ).join("");
+};
 
 const srCyrlFull = Object.fromEntries(Object.entries(srFull).map(([key, value]) => [
   key,
