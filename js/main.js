@@ -42,6 +42,7 @@ const translations = {
 
 // Merge the additional website locales before browser-language detection.
 Object.assign(translations, window.videoPrevoditeljExtraTranslations || {});
+Object.assign(translations, window.videoPrevoditeljEuropeanTranslations || {});
 
 const languageButton = document.getElementById("site-language");
 const supportedSiteLanguages = Object.keys(translations);
@@ -52,7 +53,9 @@ function detectBrowserLanguage() {
     ? navigator.languages
     : [navigator.language || ""];
   for (const candidate of candidates) {
-    const code = String(candidate).toLowerCase().split("-")[0];
+    const fullCode = String(candidate).replace("_", "-");
+    if (supportedSiteLanguages.includes(fullCode)) return fullCode;
+    const code = fullCode.toLowerCase().split("-")[0];
     if (supportedSiteLanguages.includes(code)) return code;
   }
   return fallbackSiteLanguage;
@@ -60,7 +63,7 @@ function detectBrowserLanguage() {
 
 function setSiteLanguage(language, remember = false) {
   const selectedLanguage = supportedSiteLanguages.includes(language) ? language : fallbackSiteLanguage;
-  const dictionary = translations[selectedLanguage];
+  const dictionary = { ...translations.en, ...translations[selectedLanguage] };
   document.documentElement.lang = selectedLanguage;
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const key = element.dataset.i18n;
@@ -85,7 +88,7 @@ function setSiteLanguage(language, remember = false) {
     fr: "Video Prevoditelj — Chaque langue. Chaque vidéo.",
     hu: "Video Prevoditelj — Minden nyelv. Minden videó."
   };
-  document.title = localizedTitles[selectedLanguage] || localizedTitles.en;
+  document.title = dictionary.siteTitle || localizedTitles[selectedLanguage] || localizedTitles.en;
   if (remember) {
     try { localStorage.setItem("videoPrevoditeljSiteLanguage", selectedLanguage); } catch (error) {}
   }
