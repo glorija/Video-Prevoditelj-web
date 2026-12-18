@@ -63,12 +63,12 @@ function detectBrowserLanguage() {
 }
 
 function localizeLanguageOptions(locale) {
-  let displayNames;
+  let displayNames = null;
   try {
-    displayNames = new Intl.DisplayNames([locale], { type: "language" });
-  } catch (error) {
-    displayNames = new Intl.DisplayNames(["en"], { type: "language" });
-  }
+    if (Intl.DisplayNames.supportedLocalesOf([locale]).length) {
+      displayNames = new Intl.DisplayNames([locale], { type: "language" });
+    }
+  } catch (error) {}
 
   document.querySelectorAll("#site-language, #source-language, #target-language").forEach((select) => {
     Array.from(select.options).forEach((option) => {
@@ -80,7 +80,7 @@ function localizeLanguageOptions(locale) {
       let localizedName = "";
 
       try {
-        localizedName = displayNames.of(option.value) || "";
+        localizedName = displayNames ? (displayNames.of(option.value) || "") : "";
       } catch (error) {}
 
       if (!localizedName || localizedName.toLowerCase() === option.value.toLowerCase()) {
