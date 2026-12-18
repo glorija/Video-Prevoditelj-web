@@ -81,7 +81,17 @@ function localizeLanguageOptions(locale) {
       // "(România și Moldova)" even when the main language name is localized.
       const clarificationMatch = fullNativeName.match(/^(.*?)\s*(\([^()]*\))$/u);
       const nativeName = clarificationMatch ? clarificationMatch[1].trim() : fullNativeName;
-      const clarification = clarificationMatch ? " " + clarificationMatch[2] : "";
+      const localizedClarifications = {
+        cs: {
+          nl: "(včetně vlámštiny)",
+          ro: "(Rumunsko a Moldavsko)",
+          "sr-Cyrl": "(cyrilice)",
+          sr: "(latinka)"
+        }
+      };
+      const clarificationText = localizedClarifications[locale]?.[option.value]
+        || (clarificationMatch ? clarificationMatch[2] : "");
+      const clarification = clarificationText ? " " + clarificationText : "";
       let localizedName = "";
 
       try {
