@@ -36,6 +36,7 @@ function setSiteLanguage(language) {
   });
   languageButton.textContent = language === "hr" ? "EN" : "HR";
   languageButton.setAttribute("aria-label", language === "hr" ? "Promijeni jezik stranice na engleski" : "Switch website language to Croatian");
+  document.getElementById("swap-languages").setAttribute("aria-label", language === "hr" ? "Zamijeni izvorni i ciljni jezik" : "Swap source and target languages");
   document.title = language === "hr"
     ? "Video Prevoditelj — Svaki jezik. Svaki video."
     : "Video Prevoditelj — Every language. Every video.";
@@ -52,4 +53,3 @@ swapButton.addEventListener("click", () => {
   source.value = target.value;
   target.value = previousSource;
 });
-swapButton.setAttribute("aria-label", "Zamijeni izvorni i ciljni jezik");
