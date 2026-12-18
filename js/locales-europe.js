@@ -1,4 +1,4 @@
-// Additional European website locales. Untranslated long-form copy falls back to English until reviewed.
+// Additional European website locales. Polish and Ukrainian currently have complete page translations; other locales are being expanded in stages.
 window.videoPrevoditeljEuropeanTranslations = {
   pl: {
     navFeatures: "Funkcje",
