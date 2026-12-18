@@ -40,6 +40,9 @@ const translations = {
   }
 };
 
+// Merge the additional website locales before browser-language detection.
+Object.assign(translations, window.videoPrevoditeljExtraTranslations || {});
+
 const languageButton = document.getElementById("site-language");
 const supportedSiteLanguages = Object.keys(translations);
 const fallbackSiteLanguage = "en";
