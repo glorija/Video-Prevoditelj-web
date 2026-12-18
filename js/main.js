@@ -5,7 +5,7 @@ const translations = {
   hr: {
     navFeatures:"Mogućnosti",navHow:"Kako radi",navQuality:"Kontrola kvalitete",navAbout:"O projektu",inDevelopment:"Projekt u razvoju",
     eyebrow:"VIŠEJEZIČNI VIDEO · U RAZVOJU",heroTitle:"Svaki jezik.<br><span>Svaki video.</span>",heroCopy:"Razvijamo alat koji video pretvara u razumljiv i prirodan sadržaj na odabranom jeziku — uz prijevod govora, različite glasove govornika, obradu teksta u slici i sinkronizaciju.",
-    explore:"Istražite mogućnosti",howItWorks:"Kako funkcionira",heroNote:"Od bilo kojeg izvornog jezika prema odabranom ciljnom jeziku.",languagePair:"JEZIČNA KONVERZIJA",sourceLanguage:"IZVORNI JEZIK",targetLanguage:"CILJNI JEZIK",pairNote:"Odaberi kombinaciju jezika",
+    explore:"Istražite mogućnosti",howItWorks:"Kako funkcionira",heroNote:"Od bilo kojeg izvornog jezika prema odabranom ciljnom jeziku.",languagePair:"JEZIČNA KONVERZIJA",sourceLanguage:"IZVORNI JEZIK",targetLanguage:"CILJNI JEZIK",pairNote:"Odaberi kombinaciju jezika",languageNote:"Prikazni primjeri jezika. Stvarna podrška ovisit će o dostupnosti kvalitetnih modela za svaki jezik.",
     chipTranslate:"Prijevod",chipTranslateSub:"Smisao i kontekst",chipVoices:"Glasovi",chipVoicesSub:"Više govornika",chipSync:"Sinkronizacija",chipSyncSub:"Govor i slika",heroBottom:"JEZIK · GLAS · SLIKA · KVALITETA",
     featuresEyebrow:"JEDAN ALAT · VIŠE JEZIKA",featuresTitle:"Video bez jezičnih granica.",featuresIntro:"Cilj je omogućiti prijevod između različitih izvornih i ciljnih jezika, uz očuvanje značenja, govornika i vizualnog konteksta.",
     f1Title:"Prijevod između jezika",f1Text:"Odabir izvornog i ciljnog jezika za prijevod u željenom smjeru.",f2Title:"Više govornika",f2Text:"Prepoznavanje sudionika razgovora i dodjela odgovarajućih glasova.",f3Title:"Prirodni glasovi",f3Text:"Generiranje govora na ciljnom jeziku uz nastojanje da se očuva karakter izvornog govora.",f4Title:"Tekst unutar slike",f4Text:"Prepoznavanje i zamjena ugrađenih natpisa u kadru, odvojeno od običnih titlova.",f5Title:"Sinkronizacija i lip-sync",f5Text:"Usklađivanje trajanja govora, slike i pokreta usana gdje je to moguće.",f6Title:"Izvorni zvuk u pozadini",f6Text:"Nastojanje da se sačuvaju glazba, ambijent i ostali zvukovi iz izvornog videa.",
@@ -16,7 +16,7 @@ const translations = {
   en: {
     navFeatures:"Features",navHow:"How it works",navQuality:"Quality checks",navAbout:"About",inDevelopment:"In development",
     eyebrow:"MULTILINGUAL VIDEO · IN DEVELOPMENT",heroTitle:"Every language.<br><span>Every video.</span>",heroCopy:"We are building a tool that makes video understandable and natural in the language you choose — with speech translation, distinct speaker voices, on-screen text translation and synchronization.",
-    explore:"Explore features",howItWorks:"How it works",heroNote:"From any source language to your chosen target language.",languagePair:"LANGUAGE CONVERSION",sourceLanguage:"SOURCE LANGUAGE",targetLanguage:"TARGET LANGUAGE",pairNote:"Choose a language pair",
+    explore:"Explore features",howItWorks:"How it works",heroNote:"From any source language to your chosen target language.",languagePair:"LANGUAGE CONVERSION",sourceLanguage:"SOURCE LANGUAGE",targetLanguage:"TARGET LANGUAGE",pairNote:"Choose a language pair",languageNote:"Illustrative language examples. Actual support will depend on the availability of high-quality models for each language.",
     chipTranslate:"Translation",chipTranslateSub:"Meaning and context",chipVoices:"Voices",chipVoicesSub:"Multiple speakers",chipSync:"Synchronization",chipSyncSub:"Speech and picture",heroBottom:"LANGUAGE · VOICE · IMAGE · QUALITY",
     featuresEyebrow:"ONE TOOL · MANY LANGUAGES",featuresTitle:"Video without language barriers.",featuresIntro:"The goal is to translate between different source and target languages while preserving meaning, speakers and visual context.",
     f1Title:"Language-to-language translation",f1Text:"Choose a source and target language and translate in the direction you need.",f2Title:"Multiple speakers",f2Text:"Identify conversation participants and assign suitable voices to them.",f3Title:"Natural-sounding voices",f3Text:"Generate speech in the target language while aiming to preserve the character of the original delivery.",f4Title:"Text inside the image",f4Text:"Recognize and replace text embedded in the video frame, separately from ordinary subtitles.",f5Title:"Synchronization and lip-sync",f5Text:"Align speech duration, picture and lip movement where possible.",f6Title:"Original background audio",f6Text:"Aim to preserve music, ambience and other sounds from the original video.",
@@ -35,7 +35,7 @@ function setSiteLanguage(language) {
     if (dictionary[key]) element.innerHTML = dictionary[key];
   });
   languageButton.textContent = language === "hr" ? "EN" : "HR";
-  languageButton.setAttribute("aria-label", language === "hr" ? "Switch website language to English" : "Promijeni jezik stranice na hrvatski");
+  languageButton.setAttribute("aria-label", language === "hr" ? "Promijeni jezik stranice na engleski" : "Switch website language to Croatian");
   document.title = language === "hr"
     ? "Video Prevoditelj — Svaki jezik. Svaki video."
     : "Video Prevoditelj — Every language. Every video.";
@@ -44,10 +44,12 @@ languageButton.addEventListener("click", () => {
   setSiteLanguage(document.documentElement.lang === "hr" ? "en" : "hr");
 });
 
-document.getElementById("swap-languages").addEventListener("click", () => {
+const swapButton = document.getElementById("swap-languages");
+swapButton.addEventListener("click", () => {
   const source = document.getElementById("source-language");
   const target = document.getElementById("target-language");
   const previousSource = source.value;
   source.value = target.value;
   target.value = previousSource;
 });
+swapButton.setAttribute("aria-label", "Zamijeni izvorni i ciljni jezik");
