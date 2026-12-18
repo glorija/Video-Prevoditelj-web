@@ -87,6 +87,8 @@ function localizeLanguageOptions(locale) {
       try {
         localizedName = displayNames ? (displayNames.of(option.value) || "") : "";
       } catch (error) {}
+      // Prefer the standard Ukrainian name for Latvian.
+      if (locale === "uk" && option.value === "lv") localizedName = "Латвійська";
 
       if (!localizedName || localizedName.toLowerCase() === option.value.toLowerCase()) {
         localizedName = nativeName;
