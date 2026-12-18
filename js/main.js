@@ -75,11 +75,17 @@ function setSiteLanguage(language, remember = false) {
     if (value) element.setAttribute("content", value);
   });
   languageButton.value = selectedLanguage;
-  document.title = selectedLanguage === "hr"
-    ? "Video Prevoditelj — Svaki jezik. Svaki video."
-    : selectedLanguage === "de"
-      ? "Video Prevoditelj — Jede Sprache. Jedes Video."
-      : "Video Prevoditelj — Every language. Every video.";
+  const localizedTitles = {
+    hr: "Video Prevoditelj — Svaki jezik. Svaki video.",
+    en: "Video Prevoditelj — Every language. Every video.",
+    de: "Video Prevoditelj — Jede Sprache. Jedes Video.",
+    es: "Video Prevoditelj — Cada idioma. Cada vídeo.",
+    it: "Video Prevoditelj — Ogni lingua. Ogni video.",
+    ru: "Video Prevoditelj — Любой язык. Любое видео.",
+    fr: "Video Prevoditelj — Chaque langue. Chaque vidéo.",
+    hu: "Video Prevoditelj — Minden nyelv. Minden videó."
+  };
+  document.title = localizedTitles[selectedLanguage] || localizedTitles.en;
   if (remember) {
     try { localStorage.setItem("videoPrevoditeljSiteLanguage", selectedLanguage); } catch (error) {}
   }
