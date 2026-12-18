@@ -96,6 +96,12 @@ function localizeLanguageOptions(locale) {
           "sr-Cyrl": "(cyrilika)",
           sr: "(latinka)"
         },
+        bs: {
+          nl: "(uključujući flamanski)",
+          ro: "(Rumunija i Moldavija)",
+          "sr-Cyrl": "(ćirilica)",
+          sr: "(latinica)"
+        },
         sl: {
           nl: "(vključno s flamščino)",
           ro: "(Romunija in Moldavija)",
