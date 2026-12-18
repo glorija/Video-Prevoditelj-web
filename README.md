@@ -1,10 +1,26 @@
-# Video Prevoditelj HR — web-stranica
+# Video Prevoditelj — web-stranica
 
-Javna informativna stranica projekta Video Prevoditelj HR.
+Javna informativna stranica neovisnog projekta Video Prevoditelj.
+
+## Sadržaj
+
+- Višejezično usmjerenje proizvoda: prijevod između odabranih izvornih i ciljnih jezika.
+- Hrvatski i engleski jezik sučelja web-stranice.
+- Planirane mogućnosti: više govornika, generiranje govora, prijevod teksta ugrađenog u sliku, sinkronizacija i očuvanje izvornog zvuka.
+- Opis automatskih provjera kvalitete prijevoda, govora i vremenske usklađenosti.
+
+Stranica je statična i trenutačno ne obrađuje niti prenosi videozapise. Opisane mogućnosti predstavljaju smjer razvoja proizvoda, a ne tvrdnju da su sve funkcije već dostupne.
 
 ## Lokalni pregled
 
-Otvorite `index.html` u pregledniku. Stranica je statična i ne zahtijeva instalaciju ni poslužitelj.
+Otvorite `index.html` u pregledniku. Stranica ne zahtijeva instalaciju ni poslužitelj.
+
+## Git grane
+
+- `main` — trenutačna javna verzija.
+- `website/multilingual` — razvoj višejezične web-stranice.
+
+Promjene se najprije razvijaju i provjeravaju na razvojnoj grani. U `main` se prenose tek nakon pregleda.
 
 ## Objavljivanje putem GitHub Pages
 
@@ -13,8 +29,6 @@ Otvorite `index.html` u pregledniku. Stranica je statična i ne zahtijeva instal
 3. Odaberite granu `main` i mapu `/ (root)), zatim kliknite **Save**.
 4. Nakon objave GitHub će prikazati adresu stranice.
 
-Ovo je početna prezentacijska stranica. Projekt je u razvoju; sadržaj i mogućnosti proizvoda ažurirat će se kako razvoj bude napredovao.
-
 ## Sigurnost
 
-U ovaj javni repozitorij ne pohranjujte API ključeve, lozinke, privatne podatke ni korisničke datoteke.
+Ne pohranjujte API ključeve, lozinke, privatne podatke ni korisničke datoteke u javni repozitorij. Lokalni `.env` zapisi i privremene razvojne datoteke ignoriraju se putem `.gitignore`.
