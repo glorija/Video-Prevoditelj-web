@@ -54,6 +54,7 @@ function detectBrowserLanguage() {
     : [navigator.language || ""];
   for (const candidate of candidates) {
     const fullCode = String(candidate).replace("_", "-");
+    if (fullCode.toLowerCase().startsWith("sr-cyrl")) return "sr-Cyrl";
     if (supportedSiteLanguages.includes(fullCode)) return fullCode;
     const code = fullCode.toLowerCase().split("-")[0];
     if (supportedSiteLanguages.includes(code)) return code;
