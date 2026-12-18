@@ -239,7 +239,7 @@ const skFull = makeGroupTwoLocale([
   "VIACJAZYČNÉ VIDEO · VO VÝVOJI","Každý jazyk.<br><span>Každé video.</span>",
   "Vyvíjame nástroj, vďaka ktorému bude video zrozumiteľné a prirodzené vo vami zvolenom jazyku – s prekladom reči, samostatnými hlasmi jednotlivých hovoriacich, prekladom textu v obraze a synchronizáciou.",
   "Preskúmať funkcie","Ako to funguje","Z ľubovoľného zdrojového jazyka do zvoleného cieľového jazyka.",
-  "JAZYKOVÁ KONVERZIA","ZDROJOVÝ JAZYK","CIEĽOVÝ JAZYK","Vyberte jazykovú kombináciu",
+  "PREKLAD VIDEA","ZDROJOVÝ JAZYK","CIEĽOVÝ JAZYK","Vyberte jazykovú kombináciu",
   "Uvedené jazyky sú len príklady. Skutočná podpora bude závisieť od dostupnosti kvalitných modelov pre každý jazyk.",
   "Preklad","Význam a kontext","Hlasy","Viacero hovoriacich","Synchronizácia","Reč a obraz","JAZYK · HLAS · OBRAZ · KVALITA",
   "JEDEN NÁSTROJ · MNOHO JAZYKOV","Video bez jazykových bariér.",
