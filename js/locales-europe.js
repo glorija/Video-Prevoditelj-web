@@ -435,6 +435,7 @@ const srCyrlFull = Object.fromEntries(Object.entries(srFull).map(([key, value]) 
 
 const bsFull = {
   ...bcsFull,
+  heroBottom: "· JEZIK · GLAS · SLIKA · KVALITET",
   navQuality: "Kontrola kvaliteta",
   workflowIntro: "Proces je podijeljen u korake kako bi se svaki dio mogao provjeriti i doraditi prije izrade završnog videa.",
   aboutText1: "Video Prevoditelj razvija se kao višejezični alat za obradu videozapisa. Hrvatski je početna razvojna tačka, a dugoročni cilj je podrška različitim kombinacijama izvornih i ciljnih jezika."
