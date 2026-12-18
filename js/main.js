@@ -93,6 +93,12 @@ function localizeLanguageOptions(locale) {
           ro: "(Rumunsko a Moldavsko)",
           "sr-Cyrl": "(cyrilika)",
           sr: "(latinka)"
+        },
+        sl: {
+          nl: "(vključno s flamščino)",
+          ro: "(Romunija in Moldavija)",
+          "sr-Cyrl": "(cirilica)",
+          sr: "(latinica)"
         }
       };
       const clarificationText = localizedClarifications[locale]?.[option.value]
