@@ -132,6 +132,12 @@ function localizeLanguageOptions(locale) {
           "sr-Cyrl": "(chirilică)",
           sr: "(latină)"
         },
+        el: {
+          nl: "(συμπεριλαμβανομένων των φλαμανδικών)",
+          ro: "(Ρουμανία και Μολδαβία)",
+          "sr-Cyrl": "(κυριλλική γραφή)",
+          sr: "(λατινική γραφή)"
+        },
         sr: {
           nl: "(uključujući flamanski)",
           ro: "(Rumunija i Moldavija)",
