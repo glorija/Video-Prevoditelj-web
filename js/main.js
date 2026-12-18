@@ -62,6 +62,37 @@ function detectBrowserLanguage() {
   return fallbackSiteLanguage;
 }
 
+function localizeLanguageOptions(locale) {
+  let displayNames;
+  try {
+    displayNames = new Intl.DisplayNames([locale], { type: "language" });
+  } catch (error) {
+    displayNames = new Intl.DisplayNames(["en"], { type: "language" });
+  }
+
+  document.querySelectorAll("#site-language, #source-language, #target-language").forEach((select) => {
+    Array.from(select.options).forEach((option) => {
+      if (!option.dataset.nativeLabel) option.dataset.nativeLabel = option.textContent.trim();
+      const nativeLabel = option.dataset.nativeLabel;
+      const match = nativeLabel.match(/^(\p{Regional_Indicator}{2})\s+(.+)$/u);
+      const flag = match ? match[1] + " " : "";
+      const nativeName = match ? match[2] : nativeLabel;
+      let localizedName = "";
+
+      try {
+        localizedName = displayNames.of(option.value) || "";
+      } catch (error) {}
+
+      if (!localizedName || localizedName.toLowerCase() === option.value.toLowerCase()) {
+        localizedName = nativeName;
+      }
+
+      localizedName = localizedName.charAt(0).toLocaleUpperCase(locale) + localizedName.slice(1);
+      option.textContent = flag + localizedName;
+    });
+  });
+}
+
 function setSiteLanguage(language, remember = false) {
   const selectedLanguage = supportedSiteLanguages.includes(language) ? language : fallbackSiteLanguage;
   const dictionary = { ...translations.en, ...translations[selectedLanguage] };
@@ -79,6 +110,7 @@ function setSiteLanguage(language, remember = false) {
     if (value) element.setAttribute("content", value);
   });
   languageButton.value = selectedLanguage;
+  localizeLanguageOptions(selectedLanguage);
   const localizedTitles = {
     hr: "Video Prevoditelj — Svaki jezik. Svaki video.",
     en: "Video Prevoditelj — Every language. Every video.",
