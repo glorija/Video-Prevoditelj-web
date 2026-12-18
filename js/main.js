@@ -106,7 +106,7 @@ function localizeLanguageOptions(locale) {
 
       // Some browser locale names already include a parenthetical script/region label.
       // Remove that suffix before adding our single, consistently localized clarification.
-      if (clarificationText) localizedName = localizedName.replace(/\\s*\\([^()]*\\)\\s*$/u, "");
+      if (clarificationText) localizedName = localizedName.replace(/\s*\([^()]*\)\s*$/u, "");
       localizedName = localizedName.charAt(0).toLocaleUpperCase(locale) + localizedName.slice(1);
       option.textContent = flag + localizedName + clarification;
     });
