@@ -437,6 +437,18 @@ const cnrFull = {
   footerStatus: "Projekat u razvoju"
 };
 
+// Localized document titles are handled separately from the 76 visible interface strings.
+csFull.siteTitle = "Video Prevoditelj — Každý jazyk. Každé video.";
+skFull.siteTitle = "Video Prevoditelj — Každý jazyk. Každé video.";
+slFull.siteTitle = "Video Prevoditelj — Vsak jezik. Vsak video.";
+srFull.siteTitle = "Video Prevoditelj — Svaki jezik. Svaki video.";
+srCyrlFull.siteTitle = "Video Prevoditelj — Сваки језик. Сваки видео.";
+bsFull.siteTitle = "Video Prevoditelj — Svaki jezik. Svaki video.";
+cnrFull.siteTitle = "Video Prevoditelj — Svaki jezik. Svaki video.";
+mkFull.siteTitle = "Video Prevoditelj — Секој јазик. Секое видео.";
+csFull.f5Title = "Synchronizace pohybu rtů";
+skFull.f5Title = "Synchronizácia pohybu pier";
+
 Object.assign(window.videoPrevoditeljEuropeanTranslations, {
   cs: csFull,
   sk: skFull,
