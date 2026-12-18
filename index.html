@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1530">
-  <meta name="description" content="Video Prevoditelj — višejezični prijevod, glasovna sinkronizacija i prilagodba videozapisa uz podršku za više govornika.">
+  <meta name="description" content="Video Prevoditelj — višejezični prijevod, glasovna sinkronizacija i prilagodba videozapisa uz podršku za više govornika." data-i18n-content="metaDescription">
   <title>Video Prevoditelj — Svaki jezik. Svaki video.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,18 +13,18 @@
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="#pocetna" aria-label="Video Prevoditelj — početna">
+    <a class="brand" href="#pocetna" aria-label="Video Prevoditelj — početna" data-i18n-aria="brandLabel">
       <span class="brand-mark">VP<span>+</span></span>
       <span class="brand-name">VIDEO <b>PREVODITELJ</b></span>
     </a>
-    <nav aria-label="Glavna navigacija">
+    <nav aria-label="Glavna navigacija" data-i18n-aria="navLabel">
       <a href="#mogucnosti" data-i18n="navFeatures">Mogućnosti</a>
       <a href="#kako-radi" data-i18n="navHow">Kako radi</a>
       <a href="#kvaliteta" data-i18n="navQuality">Kontrola kvalitete</a>
       <a href="#projekt" data-i18n="navAbout">O projektu</a>
     </nav>
     <div class="header-actions">
-      <button class="language-toggle" id="site-language" type="button" aria-label="Switch website language">EN</button>
+      <label class="site-language-label" for="site-language"><span class="sr-only" data-i18n="siteLanguageLabel">Jezik stranice</span><select class="language-toggle" id="site-language" aria-label="Jezik stranice" data-i18n-aria="siteLanguageLabel"><option value="hr">🇭🇷 Hrvatski</option><option value="en">🇬🇧 English</option><option value="de">🇩🇪 Deutsch</option></select></label>
       <a class="header-link" href="#projekt"><span data-i18n="inDevelopment">Projekt u razvoju</span> <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -43,7 +43,7 @@
         <div class="hero-note"><span class="note-icon">✦</span> <span data-i18n="heroNote">Od bilo kojeg izvornog jezika prema odabranom ciljnom jeziku.</span></div>
       </div>
 
-      <div class="hero-visual language-visual" aria-label="Odabir izvornog i ciljnog jezika">
+      <div class="hero-visual language-visual" aria-label="Odabir izvornog i ciljnog jezika" data-i18n-aria="visualLabel">
         <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div>
         <div class="language-card">
           <div class="language-card-top"><span class="window-dots"><i></i><i></i><i></i></span><span data-i18n="languagePair">JEZIČNA KONVERZIJA</span><span class="live-dot">●</span></div>
@@ -51,7 +51,7 @@
           <select id="source-language">
             <option value="ru">🇷🇺 Русский</option><option value="en">🇬🇧 English</option><option value="hr">🇭🇷 Hrvatski</option><option value="de">🇩🇪 Deutsch</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="it">🇮🇹 Italiano</option><option value="ja">🇯🇵 日本語</option><option value="zh">🇨🇳 中文</option><option value="ar">🇸🇦 العربية</option>
           </select>
-          <button class="swap-languages" id="swap-languages" type="button" aria-label="Zamijeni jezike">⇅</button>
+          <button class="swap-languages" id="swap-languages" type="button" aria-label="Zamijeni jezike" data-i18n-aria="swapLabel">⇅</button>
           <label for="target-language" data-i18n="targetLanguage">CILJNI JEZIK</label>
           <select id="target-language">
             <option value="hr" selected>🇭🇷 Hrvatski</option><option value="en">🇬🇧 English</option><option value="ru">🇷🇺 Русский</option><option value="de">🇩🇪 Deutsch</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="it">🇮🇹 Italiano</option><option value="ja">🇯🇵 日本語</option><option value="zh">🇨🇳 中文</option><option value="ar">🇸🇦 العربية</option>

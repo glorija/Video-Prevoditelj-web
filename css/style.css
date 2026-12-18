@@ -8,3 +8,9 @@
 @media(max-width:390px){.feature-grid-six{grid-template-columns:1fr}.feature-grid-six .feature-card{min-height:unset}.language-card{width:90%}}
 
 .language-note{margin:12px 0 0;color:#91a5c5;font-size:8px;line-height:1.55;text-align:center}
+
+/* Accessible, extensible website language selector */
+.site-language-label{display:inline-flex;align-items:center}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.language-toggle{appearance:none;min-width:112px;padding:8px 26px 8px 10px;font:600 10px var(--font);letter-spacing:0;cursor:pointer}
+.language-toggle option{background:#132344;color:#f4f7ff}

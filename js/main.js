@@ -1,4 +1,4 @@
-// Progressive enhancement and Croatian / English website language switch.
+// Extensible website language system: Croatian, English, German and future locales.
 document.getElementById("year").textContent = new Date().getFullYear();
 
 const translations = {
@@ -23,27 +23,69 @@ const translations = {
     workflowEyebrow:"A CLEAR WORKFLOW",workflowTitle:"From the source video to a new language version.",workflowIntro:"The process is divided into steps so each part can be checked and refined before the final video is created.",step1:"ANALYZE",step1Text:"Speech, languages, speakers and frames",step2:"TRANSLATE",step2Text:"Translation into the chosen language",step3:"SPEAK",step3Text:"Voices and timing alignment",step4:"FINISHED VIDEO",step4Text:"A new language version of the video",
     qualityEyebrow:"QUALITY ASSURANCE",qualityTitle:"Quality should be verifiable.",qualityIntro:"Automated checks should help detect possible errors, even when the user does not understand the source language.",q1Title:"Translation meaning",q1Text:"Compare source content and translation to identify omitted or altered meaning.",q2Title:"Speech accuracy",q2Text:"Recognize the generated speech again and compare it with the approved text.",q3Title:"Timing and synchronization",q3Text:"Check duration, pauses, speech start and end, and alignment with the picture.",q4Title:"A report people can understand",q4Text:"Present check results clearly, with explanations and warnings in the user's language.",qualityDisclaimer:"Automated checks help identify problems, but cannot guarantee perfect translation or synchronization. Final quality depends on the language, recording and processing conditions.",
     aboutEyebrow:"INDEPENDENT PROJECT IN DEVELOPMENT",aboutTitle:"Understand the video. In the language you choose.",aboutText1:"Video Prevoditelj is being developed as a multilingual video-processing tool. Croatian is the initial development focus; the long-term goal is to support different source and target language combinations.",aboutText2:"Features are being developed and tested step by step. The capabilities shown describe the development direction and are not a claim that every feature is already available.",status:"Development in progress",footerLine:"Every language. Every video.",footerStatus:"In development"
+  },
+
+  de: {
+    navFeatures:"Funktionen",navHow:"Ablauf",navQuality:"Qualitätsprüfung",navAbout:"Über das Projekt",inDevelopment:"In Entwicklung",
+    eyebrow:"MEHRSPRACHIGE VIDEOS · IN ENTWICKLUNG",heroTitle:"Jede Sprache.<br><span>Jedes Video.</span>",heroCopy:"Wir entwickeln ein Werkzeug, das Videos in der gewählten Sprache verständlich und natürlich macht – mit Sprachübersetzung, unterschiedlichen Sprecherstimmen, der Übersetzung von Bildtexten und Synchronisierung.",
+    explore:"Funktionen entdecken",howItWorks:"So funktioniert es",heroNote:"Von jeder Ausgangssprache zur gewünschten Zielsprache.",languagePair:"SPRACHUMWANDLUNG",sourceLanguage:"AUSGANGSSPRACHE",targetLanguage:"ZIELSPRACHE",pairNote:"Sprachkombination auswählen",languageNote:"Beispielhafte Sprachauswahl. Die tatsächliche Unterstützung hängt von der Verfügbarkeit hochwertiger Modelle für die jeweilige Sprache ab.",
+    chipTranslate:"Übersetzung",chipTranslateSub:"Bedeutung und Kontext",chipVoices:"Stimmen",chipVoicesSub:"Mehrere Sprecher",chipSync:"Synchronisierung",chipSyncSub:"Sprache und Bild",heroBottom:"SPRACHE · STIMME · BILD · QUALITÄT",
+    featuresEyebrow:"EIN WERKZEUG · VIELE SPRACHEN",featuresTitle:"Videos ohne Sprachbarrieren.",featuresIntro:"Ziel ist die Übersetzung zwischen verschiedenen Ausgangs- und Zielsprachen, wobei Bedeutung, Sprecher und visueller Kontext erhalten bleiben sollen.",
+    f1Title:"Übersetzung zwischen Sprachen",f1Text:"Ausgangs- und Zielsprache auswählen und in die gewünschte Richtung übersetzen.",f2Title:"Mehrere Sprecher",f2Text:"Gesprächsteilnehmer erkennen und passende Stimmen zuweisen.",f3Title:"Natürlich klingende Stimmen",f3Text:"Sprache in der Zielsprache erzeugen und dabei den Charakter der ursprünglichen Sprechweise möglichst bewahren.",f4Title:"Text im Bild",f4Text:"Im Videobild eingeblendete Texte erkennen und ersetzen – getrennt von normalen Untertiteln.",f5Title:"Synchronisierung und Lip-Sync",f5Text:"Sprechdauer, Bild und Lippenbewegungen soweit möglich aufeinander abstimmen.",f6Title:"Originalton im Hintergrund",f6Text:"Musik, Atmosphäre und andere Töne des Originalvideos möglichst erhalten.",
+    workflowEyebrow:"EIN KLARER ABLAUF",workflowTitle:"Vom Originalvideo zur neuen Sprachversion.",workflowIntro:"Der Prozess ist in Schritte unterteilt, damit jeder Teil vor der Erstellung des fertigen Videos geprüft und verbessert werden kann.",step1:"ANALYSIEREN",step1Text:"Sprache, Sprachen, Sprecher und Bild",step2:"ÜBERSETZEN",step2Text:"Übersetzung in die gewählte Sprache",step3:"SPRECHEN",step3Text:"Stimmen und zeitliche Abstimmung",step4:"FERTIGES VIDEO",step4Text:"Eine neue Sprachversion des Videos",
+    qualityEyebrow:"QUALITÄTSPRÜFUNG",qualityTitle:"Qualität muss überprüfbar sein.",qualityIntro:"Automatische Prüfungen sollen mögliche Fehler erkennen helfen – auch wenn Nutzer die Ausgangssprache nicht verstehen.",q1Title:"Bedeutung der Übersetzung",q1Text:"Ausgangsinhalt und Übersetzung vergleichen, um ausgelassene oder veränderte Bedeutungen zu erkennen.",q2Title:"Sprachgenauigkeit",q2Text:"Die erzeugte Sprache erneut erkennen und mit dem freigegebenen Text vergleichen.",q3Title:"Timing und Synchronisierung",q3Text:"Dauer, Pausen, Sprachbeginn und -ende sowie die Abstimmung mit dem Bild prüfen.",q4Title:"Ein verständlicher Bericht",q4Text:"Prüfergebnisse klar darstellen – mit Erläuterungen und Hinweisen in der Sprache des Nutzers.",qualityDisclaimer:"Automatische Prüfungen helfen, Probleme zu erkennen, garantieren jedoch keine perfekte Übersetzung oder Synchronisierung. Die endgültige Qualität hängt von der Sprache, der Aufnahme und den Verarbeitungsbedingungen ab.",
+    aboutEyebrow:"UNABHÄNGIGES PROJEKT IN ENTWICKLUNG",aboutTitle:"Videos verstehen. In der Sprache deiner Wahl.",aboutText1:"Video Prevoditelj wird als mehrsprachiges Werkzeug zur Videobearbeitung entwickelt. Kroatisch ist der Ausgangspunkt der Entwicklung; langfristig sollen verschiedene Kombinationen aus Ausgangs- und Zielsprachen unterstützt werden.",aboutText2:"Die Funktionen werden schrittweise entwickelt und geprüft. Die dargestellten Möglichkeiten zeigen die Entwicklungsrichtung und bedeuten nicht, dass bereits jede Funktion verfügbar ist.",status:"Entwicklung läuft",footerLine:"Jede Sprache. Jedes Video.",footerStatus:"Projekt in Entwicklung",
+    navLabel:"Hauptnavigation",brandLabel:"Video Prevoditelj – Startseite",siteLanguageLabel:"Sprache der Website",visualLabel:"Ausgangs- und Zielsprache auswählen",swapLabel:"Ausgangs- und Zielsprache tauschen",
+    metaDescription:"Video Prevoditelj – mehrsprachige Übersetzung, Sprachsynchronisierung und Videobearbeitung mit Unterstützung für mehrere Sprecher."
   }
 };
 
 const languageButton = document.getElementById("site-language");
-function setSiteLanguage(language) {
-  const dictionary = translations[language] || translations.hr;
-  document.documentElement.lang = language;
+const supportedSiteLanguages = Object.keys(translations);
+const fallbackSiteLanguage = "en";
+
+function detectBrowserLanguage() {
+  const candidates = Array.isArray(navigator.languages) && navigator.languages.length
+    ? navigator.languages
+    : [navigator.language || ""];
+  for (const candidate of candidates) {
+    const code = String(candidate).toLowerCase().split("-")[0];
+    if (supportedSiteLanguages.includes(code)) return code;
+  }
+  return fallbackSiteLanguage;
+}
+
+function setSiteLanguage(language, remember = false) {
+  const selectedLanguage = supportedSiteLanguages.includes(language) ? language : fallbackSiteLanguage;
+  const dictionary = translations[selectedLanguage];
+  document.documentElement.lang = selectedLanguage;
   document.querySelectorAll("[data-i18n]").forEach((element) => {
     const key = element.dataset.i18n;
-    if (dictionary[key]) element.innerHTML = dictionary[key];
+    if (Object.prototype.hasOwnProperty.call(dictionary, key)) element.innerHTML = dictionary[key];
   });
-  languageButton.textContent = language === "hr" ? "EN" : "HR";
-  languageButton.setAttribute("aria-label", language === "hr" ? "Promijeni jezik stranice na engleski" : "Switch website language to Croatian");
-  document.getElementById("swap-languages").setAttribute("aria-label", language === "hr" ? "Zamijeni izvorni i ciljni jezik" : "Swap source and target languages");
-  document.title = language === "hr"
+  document.querySelectorAll("[data-i18n-aria]").forEach((element) => {
+    const value = dictionary[element.dataset.i18nAria];
+    if (value) element.setAttribute("aria-label", value);
+  });
+  document.querySelectorAll("[data-i18n-content]").forEach((element) => {
+    const value = dictionary[element.dataset.i18nContent];
+    if (value) element.setAttribute("content", value);
+  });
+  languageButton.value = selectedLanguage;
+  document.title = selectedLanguage === "hr"
     ? "Video Prevoditelj — Svaki jezik. Svaki video."
-    : "Video Prevoditelj — Every language. Every video.";
+    : selectedLanguage === "de"
+      ? "Video Prevoditelj — Jede Sprache. Jedes Video."
+      : "Video Prevoditelj — Every language. Every video.";
+  if (remember) {
+    try { localStorage.setItem("videoPrevoditeljSiteLanguage", selectedLanguage); } catch (error) {}
+  }
 }
-languageButton.addEventListener("click", () => {
-  setSiteLanguage(document.documentElement.lang === "hr" ? "en" : "hr");
-});
+
+let initialSiteLanguage = "";
+try { initialSiteLanguage = localStorage.getItem("videoPrevoditeljSiteLanguage") || ""; } catch (error) {}
+setSiteLanguage(initialSiteLanguage || detectBrowserLanguage());
+languageButton.addEventListener("change", () => setSiteLanguage(languageButton.value, true));
 
 const swapButton = document.getElementById("swap-languages");
 swapButton.addEventListener("click", () => {
