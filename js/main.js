@@ -79,7 +79,7 @@ function localizeLanguageOptions(locale) {
       const fullNativeName = match ? match[2] : nativeLabel;
       // Keep native-language clarifications such as "(ook Vlaams)" and
       // "(România și Moldova)" even when the main language name is localized.
-      const clarificationMatch = fullNativeName.match(/^(.*?)\\s*(\\([^()]*\\))$/u);
+      const clarificationMatch = fullNativeName.match(/^(.*?)\s*(\([^()]*\))$/u);
       const nativeName = clarificationMatch ? clarificationMatch[1].trim() : fullNativeName;
       const clarification = clarificationMatch ? " " + clarificationMatch[2] : "";
       let localizedName = "";
