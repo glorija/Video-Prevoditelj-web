@@ -66,3 +66,9 @@ window.videoPrevoditeljExtraTranslations = {
     metaDescription:"Video Prevoditelj — többnyelvű fordítás, hangszinkronizálás és videófeldolgozás több beszélő támogatásával."
   }
 };
+
+
+window.videoPrevoditeljExtraTranslations.ru.siteTitle = "Video Prevoditelj — Любой язык. Любое видео.";
+window.videoPrevoditeljExtraTranslations.hu.menuOpenLabel = "Navigáció megnyitása";
+window.videoPrevoditeljExtraTranslations.hu.menuCloseLabel = "Navigáció bezárása";
+window.videoPrevoditeljExtraTranslations.hu.siteTitle = "Video Prevoditelj — Minden nyelv. Minden videó.";
