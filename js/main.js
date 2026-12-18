@@ -93,6 +93,44 @@ function localizeLanguageOptions(locale) {
   });
 }
 
+const localizedBrandNames = {
+  sq: "PËRKTHYES VIDEO (VIDEO PREVODITELJ)",
+  be: "ВІДЭАПЕРАКЛАДЧЫК (VIDEO PREVODITELJ)",
+  bs: "VIDEO PREVODILAC (VIDEO PREVODITELJ)",
+  bg: "ВИДЕО ПРЕВОДАЧ (VIDEO PREVODITELJ)",
+  cnr: "VIDEO PREVODILAC (VIDEO PREVODITELJ)",
+  cs: "VIDEO PŘEKLADAČ (VIDEO PREVODITELJ)",
+  da: "VIDEOOVERSÆTTER (VIDEO PREVODITELJ)",
+  en: "VIDEO TRANSLATOR (VIDEO PREVODITELJ)",
+  et: "VIDEO TÕLKIJA (VIDEO PREVODITELJ)",
+  fi: "VIDEOKÄÄNTÄJÄ (VIDEO PREVODITELJ)",
+  fr: "TRADUCTEUR VIDÉO (VIDEO PREVODITELJ)",
+  el: "ΜΕΤΑΦΡΑΣΤΗΣ ΒΙΝΤΕΟ (VIDEO PREVODITELJ)",
+  hr: "VIDEO PREVODITELJ (VIDEO TRANSLATOR)",
+  ga: "AISTRIÚCHÁN FÍSEÁIN (VIDEO PREVODITELJ)",
+  it: "TRADUTTORE VIDEO (VIDEO PREVODITELJ)",
+  lv: "VIDEO TULKOTĀJS (VIDEO PREVODITELJ)",
+  lt: "VAIZDO ĮRAŠŲ VERTĖJAS (VIDEO PREVODITELJ)",
+  hu: "VIDEÓFORDÍTÓ (VIDEO PREVODITELJ)",
+  mk: "ВИДЕО ПРЕВЕДУВАЧ (VIDEO PREVODITELJ)",
+  mt: "TRADUTTUR TAL-VIDJO (VIDEO PREVODITELJ)",
+  nl: "VIDEOVERTALER (VIDEO PREVODITELJ)",
+  no: "VIDEOOVERSETTER (VIDEO PREVODITELJ)",
+  de: "VIDEOÜBERSETZER (VIDEO PREVODITELJ)",
+  pl: "TŁUMACZ WIDEO (VIDEO PREVODITELJ)",
+  pt: "TRADUTOR DE VÍDEO (VIDEO PREVODITELJ)",
+  ro: "TRADUCĂTOR VIDEO (VIDEO PREVODITELJ)",
+  ru: "ВИДЕОПЕРЕВОДЧИК (VIDEO PREVODITELJ)",
+  sk: "VIDEO PREKLADAČ (VIDEO PREVODITELJ)",
+  sl: "VIDEO PREVAJALEC (VIDEO PREVODITELJ)",
+  "sr-Cyrl": "ВИДЕО ПРЕВОДИЛАЦ (VIDEO PREVODITELJ)",
+  sr: "VIDEO PREVODILAC (VIDEO PREVODITELJ)",
+  es: "TRADUCTOR DE VÍDEO (VIDEO PREVODITELJ)",
+  sv: "VIDEÖVERSÄTTARE (VIDEO PREVODITELJ)",
+  tr: "VİDEO ÇEVİRMENİ (VIDEO PREVODITELJ)",
+  uk: "ВІДЕОПЕРЕКЛАДАЧ (VIDEO PREVODITELJ)"
+};
+
 function setSiteLanguage(language, remember = false) {
   const selectedLanguage = supportedSiteLanguages.includes(language) ? language : fallbackSiteLanguage;
   const dictionary = { ...translations.en, ...translations[selectedLanguage] };
@@ -121,7 +159,15 @@ function setSiteLanguage(language, remember = false) {
     fr: "Video Prevoditelj — Chaque langue. Chaque vidéo.",
     hu: "Video Prevoditelj — Minden nyelv. Minden videó."
   };
-  document.title = dictionary.siteTitle || localizedTitles[selectedLanguage] || localizedTitles.en;
+  const localizedBrand = localizedBrandNames[selectedLanguage] || localizedBrandNames.en;
+  document.querySelectorAll("[data-i18n='brandName']").forEach((element) => {
+    element.textContent = localizedBrand;
+  });
+  const titleFallback = localizedTitles[selectedLanguage] || localizedTitles.en;
+  const titleSuffix = dictionary.siteTitle && dictionary.siteTitle.includes(" — ")
+    ? dictionary.siteTitle.split(" — ").slice(1).join(" — ")
+    : titleFallback.split(" — ").slice(1).join(" — ");
+  document.title = `${localizedBrand} — ${titleSuffix}`;
   if (remember) {
     try { localStorage.setItem("videoPrevoditeljSiteLanguage", selectedLanguage); } catch (error) {}
   }
