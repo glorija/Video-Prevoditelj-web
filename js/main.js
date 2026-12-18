@@ -63,10 +63,12 @@ function detectBrowserLanguage() {
 }
 
 function localizeLanguageOptions(locale) {
+  // Serbian Latin pages must keep every language name in Latin script too.
+  const displayNamesLocale = locale === "sr" ? "sr-Latn" : locale;
   let displayNames = null;
   try {
-    if (Intl.DisplayNames.supportedLocalesOf([locale]).length) {
-      displayNames = new Intl.DisplayNames([locale], { type: "language" });
+    if (Intl.DisplayNames.supportedLocalesOf([displayNamesLocale]).length) {
+      displayNames = new Intl.DisplayNames([displayNamesLocale], { type: "language" });
     }
   } catch (error) {}
 
@@ -132,7 +134,7 @@ function localizeLanguageOptions(locale) {
       // Some browser locale names already include a parenthetical script/region label.
       // Remove that suffix before adding our single, consistently localized clarification.
       if (clarificationText) localizedName = localizedName.replace(/\s*\([^()]*\)\s*$/u, "");
-      localizedName = localizedName.charAt(0).toLocaleUpperCase(locale) + localizedName.slice(1);
+      localizedName = localizedName.charAt(0).toLocaleUpperCase(displayNamesLocale) + localizedName.slice(1);
       option.textContent = flag + localizedName + clarification;
     });
   });
