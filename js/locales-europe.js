@@ -595,5 +595,9 @@ Object.assign(window.videoPrevoditeljEuropeanTranslations, {
   "sr-Cyrl": srCyrlFull,
   bs: bsFull,
   cnr: cnrFull,
-  mk: mkFull
+  mk: mkFull,
+  bg: bgFull,
+  ro: roFull,
+  el: elFull,
+  sq: sqFull
 });
