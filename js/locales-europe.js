@@ -839,5 +839,12 @@ Object.assign(window.videoPrevoditeljEuropeanTranslations, {
   bg: bgFull,
   ro: roFull,
   el: elFull,
-  sq: sqFull
+  sq: sqFull,
+  sv: svFull,
+  no: noFull,
+  da: daFull,
+  fi: fiFull,
+  et: etFull,
+  lv: lvFull,
+  lt: ltFull
 });
