@@ -251,6 +251,48 @@ function localizeLanguageOptions(locale) {
           ro: "(Romanya ve Moldova)",
           "sr-Cyrl": "(Kiril alfabesi)",
           sr: "(Latin alfabesi)"
+        },
+        en: {
+          nl: "(including Flemish)",
+          ro: "(Romania and Moldova)",
+          "sr-Cyrl": "(Cyrillic script)",
+          sr: "(Latin script)"
+        },
+        hr: {
+          nl: "(uključujući flamanski)",
+          ro: "(Rumunjska i Moldavija)",
+          "sr-Cyrl": "(ćirilično pismo)",
+          sr: "(latinično pismo)"
+        },
+        ga: {
+          nl: "(an Fhlóndras san áireamh)",
+          ro: "(an Rómáin agus an Mholdóiv)",
+          "sr-Cyrl": "(aibítir Choireallach)",
+          sr: "(aibítir Laidineach)"
+        },
+        nl: {
+          nl: "(inclusief Vlaams)",
+          ro: "(Roemenië en Moldavië)",
+          "sr-Cyrl": "(Cyrillisch schrift)",
+          sr: "(Latijns schrift)"
+        },
+        ru: {
+          nl: "(включая фламандский)",
+          ro: "(Румыния и Молдова)",
+          "sr-Cyrl": "(кириллическая письменность)",
+          sr: "(латинская письменность)"
+        },
+        es: {
+          nl: "(incluido el flamenco)",
+          ro: "(Rumanía y Moldavia)",
+          "sr-Cyrl": "(escritura cirílica)",
+          sr: "(escritura latina)"
+        },
+        uk: {
+          nl: "(зокрема фламандську)",
+          ro: "(Румунія та Молдова)",
+          "sr-Cyrl": "(кириличне письмо)",
+          sr: "(латинська абетка)"
         }
       };
       const clarificationText = localizedClarifications[locale]?.[option.value]
