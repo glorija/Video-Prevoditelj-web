@@ -150,6 +150,12 @@ function localizeLanguageOptions(locale) {
           "sr-Cyrl": "(kyrillinen kirjoitusasu)",
           sr: "(latinalainen kirjoitusasu)"
         },
+        fr: {
+          nl: "(y compris le flamand)",
+          ro: "(Roumanie et Moldavie)",
+          "sr-Cyrl": "(écriture cyrillique)",
+          sr: "(écriture latine)"
+        },
         sq: {
           nl: "(përfshirë gjuhën flamande)",
           ro: "(Rumania dhe Moldavia)",
