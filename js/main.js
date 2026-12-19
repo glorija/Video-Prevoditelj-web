@@ -180,6 +180,12 @@ function localizeLanguageOptions(locale) {
           "sr-Cyrl": "(scrittura cirillica)",
           sr: "(scrittura latina)"
         },
+        lv: {
+          nl: "(ieskaitot flāmu valodu)",
+          ro: "(Rumānija un Moldova)",
+          "sr-Cyrl": "(kirilicas rakstība)",
+          sr: "(latīņu rakstība)"
+        },
         lt: {
           nl: "(įskaitant flamandų kalbą)",
           ro: "(Rumunija ir Moldova)",
