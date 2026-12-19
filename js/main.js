@@ -144,6 +144,12 @@ function localizeLanguageOptions(locale) {
           "sr-Cyrl": "(shkrimi cirilik)",
           sr: "(shkrimi latin)"
         },
+        be: {
+          nl: "(у тым ліку фламандская)",
+          ro: "(Румынія і Малдова)",
+          "sr-Cyrl": "(кірыліца)",
+          sr: "(лацінка)"
+        },
         sr: {
           nl: "(uključujući flamanski)",
           ro: "(Rumunija i Moldavija)",
