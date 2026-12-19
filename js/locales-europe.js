@@ -605,7 +605,7 @@ const svFull = makeGroupTwoLocale([
   "FLERSPRÅKIG VIDEO · UNDER UTVECKLING","Varje språk.<br><span>Varje video.</span>",
   "Vi utvecklar ett verktyg som gör det möjligt att förstå videor på det språk du väljer, med talöversättning, separata röster för olika talare, översättning av text i bilden och synkronisering.",
   "Utforska funktionerna","Så fungerar det","Från valfritt källspråk till det målspråk du väljer.",
-  "SPRÅKOMVANDLING","KÄLLSPRÅK","MÅLSPRÅK","Välj en språkkombination",
+  "VIDEOÖVERSÄTTNING","KÄLLSPRÅK","MÅLSPRÅK","Välj en språkkombination",
   "Språken som visas är exempel. Det faktiska stödet beror på om det finns kvalitetsmodeller för respektive språk.",
   "Översättning","Betydelse och sammanhang","Röster","Flera talare","Synkronisering","Tal och bild","SPRÅK · RÖST · BILD · KVALITET",
   "ETT VERKTYG · MÅNGA SPRÅK","Video utan språkbarriärer.",
