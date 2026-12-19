@@ -215,6 +215,12 @@ function localizeLanguageOptions(locale) {
           ro: "(Rumænien og Moldova)",
           "sr-Cyrl": "(kyrillisk skrift)",
           sr: "(latinsk skrift)"
+        },
+        no: {
+          nl: "(inkludert flamsk)",
+          ro: "(Romania og Moldova)",
+          "sr-Cyrl": "(kyrillisk skrift)",
+          sr: "(latinsk skrift)"
         }
       };
       const clarificationText = localizedClarifications[locale]?.[option.value]
