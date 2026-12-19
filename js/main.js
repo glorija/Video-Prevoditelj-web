@@ -174,6 +174,12 @@ function localizeLanguageOptions(locale) {
           "sr-Cyrl": "(ćirilica)",
           sr: "(latinica)"
         },
+        it: {
+          nl: "(compreso il fiammingo)",
+          ro: "(Romania e Moldavia)",
+          "sr-Cyrl": "(scrittura cirillica)",
+          sr: "(scrittura latina)"
+        },
         "sr-Cyrl": {
           nl: "(укључујући фламански)",
           ro: "(Румунија и Молдавија)",
