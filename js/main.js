@@ -59,6 +59,7 @@ const languageTrigger = document.createElement("button");
 languageTrigger.type = "button";
 languageTrigger.className = "language-picker-trigger";
 languageTrigger.setAttribute("aria-haspopup", "listbox");
+languageTrigger.setAttribute("aria-controls", "language-picker-options");
 languageTrigger.setAttribute("aria-expanded", "false");
 languageTrigger.setAttribute("aria-label", "Choose website language");
 languageTrigger.innerHTML = '<span class="language-picker-code"></span><span class="language-picker-name"></span><span class="language-picker-chevron" aria-hidden="true">⌄</span>';
@@ -77,7 +78,6 @@ const languageOptionsList = document.createElement("div");
 languageOptionsList.className = "language-picker-options";
 languageOptionsList.id = "language-picker-options";
 languageOptionsList.setAttribute("role", "listbox");
-languageOptionsList.setAttribute("aria-label", "Website languages");
 const languageNoResults = document.createElement("p");
 languageNoResults.className = "language-picker-empty";
 languageNoResults.hidden = true;
@@ -120,6 +120,7 @@ function refreshLanguagePicker() {
   const labels = languagePickerLabels[locale] || languagePickerLabels.en;
   languageSearch.placeholder = labels[0];
   languageSearch.setAttribute("aria-label", labels[0].replace(/[.…]+$/u, ""));
+  languageOptionsList.setAttribute("aria-label", (translations[locale] || translations.en).siteLanguageLabel || "Website languages");
   languageNoResults.textContent = labels[1];
   const selected = languageButton.selectedOptions[0];
   if (selected) {
@@ -161,7 +162,6 @@ function refreshLanguagePicker() {
 function openLanguagePicker() {
   languageMenu.hidden = false;
   languageTrigger.setAttribute("aria-expanded", "true");
-  languageSearch.setAttribute("aria-expanded", "true");
   languageSearch.value = "";
   refreshLanguagePicker();
   languageSearch.focus();
@@ -170,7 +170,6 @@ function openLanguagePicker() {
 function closeLanguagePicker(returnFocus = false) {
   languageMenu.hidden = true;
   languageTrigger.setAttribute("aria-expanded", "false");
-  languageSearch.setAttribute("aria-expanded", "false");
   if (returnFocus) languageTrigger.focus();
 }
 
