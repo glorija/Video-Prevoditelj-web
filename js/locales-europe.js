@@ -568,7 +568,7 @@ const sqFull = makeGroupTwoLocale([
   "Zbuloni veçoritë","Si funksionon","Nga çdo gjuhë burimore në gjuhën e synuar që zgjidhni.",
   "KONVERTIM GJUHËSOR","GJUHA BURIMORE","GJUHA E SYNUAR","Zgjidhni një çift gjuhësh",
   "Gjuhët e paraqitura janë shembuj. Mbështetja reale do të varet nga disponueshmëria e modeleve cilësore për secilën gjuhë.",
-  "Përkthim","Kuptimi dhe konteksti","Zëra","Disa folës","Sinkronizim","Të folurit dhe figura","GJUHË · ZË · FIGURË · CILËSI",
+  "Përkthim","Kuptimi dhe konteksti","Zëra","Disa folës","Sinkronizim","Të folurit dhe figura","· GJUHË · ZË · FIGURË · CILËSI",
   "NJË MJET · SHUMË GJUHË","Video pa pengesa gjuhësore.",
   "Qëllimi është përkthimi ndërmjet gjuhëve të ndryshme burimore dhe të synuara, duke ruajtur kuptimin, folësit dhe kontekstin pamor.",
   "Përkthim ndërmjet gjuhëve","Zgjidhni gjuhën burimore dhe gjuhën e synuar dhe përktheni në drejtimin që dëshironi.",
