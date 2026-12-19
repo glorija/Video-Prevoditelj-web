@@ -64,11 +64,17 @@
 .language-picker-options::-webkit-scrollbar-thumb:hover{background:#b4fffa;}
 
 
+
 /* Mobile fix: align language search field */
 @media(max-width:650px){
   .language-picker-search{
-    width:calc(100% - 8px);
-    margin-left:8px;
+    width:100%;
+    margin-left:0;
     margin-right:0;
+    box-sizing:border-box;
+    padding-left:12px;
+    text-indent:0;
+    direction:ltr;
+    text-align:left;
   }
 }
