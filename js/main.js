@@ -203,6 +203,12 @@ function localizeLanguageOptions(locale) {
           ro: "(Románia és Moldova)",
           "sr-Cyrl": "(cirill írás)",
           sr: "(latin betűs írás)"
+        },
+        mt: {
+          nl: "(inkluża l-lingwa Fjamminga)",
+          ro: "(ir-Rumanija u l-Moldova)",
+          "sr-Cyrl": "(kitba Ċirillika)",
+          sr: "(kitba Latina)"
         }
       };
       const clarificationText = localizedClarifications[locale]?.[option.value]
