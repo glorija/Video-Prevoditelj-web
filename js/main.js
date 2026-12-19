@@ -144,6 +144,12 @@ function localizeLanguageOptions(locale) {
           "sr-Cyrl": "(kirillitsa)",
           sr: "(ladina kiri)"
         },
+        fi: {
+          nl: "(mukaan lukien flaami)",
+          ro: "(Romania ja Moldova)",
+          "sr-Cyrl": "(kyrillinen kirjoitusasu)",
+          sr: "(latinalainen kirjoitusasu)"
+        },
         sq: {
           nl: "(përfshirë gjuhën flamande)",
           ro: "(Rumania dhe Moldavia)",
