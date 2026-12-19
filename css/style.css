@@ -44,12 +44,13 @@
 .language-picker-chevron{color:var(--cyan);font-size:13px}
 .language-picker-menu{position:absolute;z-index:30;top:calc(100% + 9px);right:0;width:270px;padding:10px;border:1px solid rgba(142,184,255,.25);border-radius:10px;background:#132344;box-shadow:0 18px 45px rgba(0,0,0,.4)}
 .language-picker-menu[hidden]{display:none}
-.language-picker-search{display:block;width:100%;padding:10px 11px;margin:0 0 8px;border:1px solid rgba(142,184,255,.3);border-radius:7px;outline:none;background:#0b1933;color:var(--ink);font:12px var(--font)}
+.language-picker-search{display:block;width:100%;min-height:42px;padding:10px 11px;margin:0 0 8px;border:1px solid rgba(142,184,255,.3);border-radius:7px;outline:none;background:#0b1933;color:var(--ink);font:12px var(--font)}
 .language-picker-search:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(131,229,226,.12)}
 .language-picker-search::placeholder{color:#91a5c5}
 .language-picker-options{display:grid;gap:2px;max-height:300px;overflow-y:auto}
-.language-picker-option{display:flex;align-items:center;gap:11px;width:100%;padding:8px 9px;border:0;border-radius:6px;background:transparent;color:#dce5f4;text-align:left;font:12px var(--font);cursor:pointer}
-.language-picker-option:hover,.language-picker-option:focus-visible{outline:none;background:rgba(131,229,226,.12)}
+.language-picker-option{display:flex;align-items:center;gap:11px;width:100%;min-height:40px;padding:8px 9px;border:0;border-radius:6px;background:transparent;color:#dce5f4;text-align:left;font:12px var(--font);cursor:pointer;touch-action:manipulation}
+.language-picker-option:hover{background:rgba(131,229,226,.12)}
+.language-picker-option:focus-visible{outline:2px solid var(--cyan);outline-offset:-2px;background:rgba(131,229,226,.14)}
 .language-picker-option[aria-selected="true"]{background:rgba(142,184,255,.12);color:#fff}
 .language-picker-empty{margin:0;padding:12px 8px;color:#a9b5ce;font-size:11px}
-@media(max-width:650px){.language-picker-trigger{min-width:92px;max-width:150px;padding:7px 8px;gap:7px}.language-picker-menu{width:min(270px,calc(100vw - 24px));right:0}.language-picker-options{max-height:min(300px,55vh)}}
+@media(max-width:650px){.language-picker-trigger{min-width:92px;max-width:150px;min-height:40px;padding:7px 8px;gap:7px}.language-picker-menu{width:min(290px,calc(100vw - 24px));max-height:calc(100dvh - 90px);right:0}.language-picker-search{min-height:46px;font-size:16px}.language-picker-options{max-height:min(340px,calc(100dvh - 165px))}.language-picker-option{min-height:44px;padding:10px 9px}}
