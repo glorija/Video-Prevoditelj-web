@@ -68,8 +68,8 @@
 /* Mobile fix: align language search field */
 @media(max-width:650px){
   .language-picker-search{
-    width:100%;
-    margin-left:0;
+    width:calc(100% - 16px);
+    margin-left:16px;
     margin-right:0;
     box-sizing:border-box;
     padding-left:12px;
