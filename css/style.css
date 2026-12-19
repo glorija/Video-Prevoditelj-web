@@ -54,3 +54,11 @@
 .language-picker-option[aria-selected="true"]{background:rgba(142,184,255,.12);color:#fff}
 .language-picker-empty{margin:0;padding:12px 8px;color:#a9b5ce;font-size:11px}
 @media(max-width:650px){.language-picker-trigger{min-width:92px;max-width:150px;min-height:40px;padding:7px 8px;gap:7px}.language-picker-menu{width:min(290px,calc(100vw - 24px));max-height:calc(100dvh - 90px);right:0}.language-picker-search{min-height:46px;font-size:16px}.language-picker-options{max-height:min(340px,calc(100dvh - 165px))}.language-picker-option{min-height:44px;padding:10px 9px}}
+
+
+/* Clearly visible, mouse-draggable scrollbar in the language list */
+.language-picker-options{scrollbar-width:auto;scrollbar-color:#83e5e2 #0b1933;scrollbar-gutter:stable;}
+.language-picker-options::-webkit-scrollbar{width:12px;}
+.language-picker-options::-webkit-scrollbar-track{background:#0b1933;border-radius:8px;}
+.language-picker-options::-webkit-scrollbar-thumb{background:#83e5e2;border:3px solid #0b1933;border-radius:8px;min-height:28px;}
+.language-picker-options::-webkit-scrollbar-thumb:hover{background:#b4fffa;}
