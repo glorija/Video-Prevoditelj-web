@@ -48,6 +48,161 @@ const languageButton = document.getElementById("site-language");
 const supportedSiteLanguages = Object.keys(translations);
 const fallbackSiteLanguage = "en";
 
+// Searchable website-language picker. The native select remains the source of truth.
+const languagePicker = document.createElement("div");
+languagePicker.className = "site-language-picker";
+languagePicker.id = "site-language-picker";
+languageButton.parentElement.parentElement.insertBefore(languagePicker, languageButton.parentElement);
+languagePicker.appendChild(languageButton.parentElement);
+
+const languageTrigger = document.createElement("button");
+languageTrigger.type = "button";
+languageTrigger.className = "language-picker-trigger";
+languageTrigger.setAttribute("aria-haspopup", "listbox");
+languageTrigger.setAttribute("aria-expanded", "false");
+languageTrigger.setAttribute("aria-label", "Choose website language");
+languageTrigger.innerHTML = '<span class="language-picker-code"></span><span class="language-picker-name"></span><span class="language-picker-chevron" aria-hidden="true">⌄</span>';
+
+const languageMenu = document.createElement("div");
+languageMenu.className = "language-picker-menu";
+languageMenu.hidden = true;
+const languageSearch = document.createElement("input");
+languageSearch.type = "search";
+languageSearch.className = "language-picker-search";
+languageSearch.autocomplete = "off";
+languageSearch.spellcheck = false;
+languageSearch.setAttribute("role", "combobox");
+languageSearch.setAttribute("aria-autocomplete", "list");
+languageSearch.setAttribute("aria-controls", "language-picker-options");
+languageSearch.setAttribute("aria-expanded", "false");
+const languageOptionsList = document.createElement("div");
+languageOptionsList.className = "language-picker-options";
+languageOptionsList.id = "language-picker-options";
+languageOptionsList.setAttribute("role", "listbox");
+const languageNoResults = document.createElement("p");
+languageNoResults.className = "language-picker-empty";
+languageNoResults.hidden = true;
+languageMenu.append(languageSearch, languageOptionsList, languageNoResults);
+languagePicker.insertBefore(languageTrigger, languageButton.parentElement);
+languagePicker.appendChild(languageMenu);
+languageButton.classList.add("native-language-select");
+
+const languagePickerLabels = {
+  hr:["Traži jezik…","Nema rezultata."],en:["Search languages…","No languages found."],
+  de:["Sprache suchen…","Keine Sprache gefunden."],sq:["Kërko gjuhën…","Nuk u gjet asnjë gjuhë."],
+  be:["Шукаць мову…","Мову не знойдзена."],bs:["Traži jezik…","Nije pronađen nijedan jezik."],
+  bg:["Търсене на език…","Няма намерени езици."],cnr:["Traži jezik…","Nije pronađen nijedan jezik."],
+  cs:["Hledat jazyk…","Nebyl nalezen žádný jazyk."],da:["Søg efter sprog…","Ingen sprog fundet."],
+  et:["Otsi keelt…","Ühtegi keelt ei leitud."],fi:["Hae kieltä…","Kieliä ei löytynyt."],
+  fr:["Rechercher une langue…","Aucune langue trouvée."],el:["Αναζήτηση γλώσσας…","Δεν βρέθηκε γλώσσα."],
+  ga:["Cuardaigh teanga…","Níor aimsíodh aon teanga."],it:["Cerca una lingua…","Nessuna lingua trovata."],
+  lv:["Meklēt valodu…","Valoda nav atrasta."],lt:["Ieškoti kalbos…","Kalbų nerasta."],
+  hu:["Nyelv keresése…","Nem található nyelv."],mk:["Пребарај јазик…","Не е пронајден јазик."],
+  mt:["Fittex lingwa…","Ma nstabet ebda lingwa."],nl:["Zoek een taal…","Geen talen gevonden."],
+  no:["Søk etter språk…","Ingen språk funnet."],pl:["Szukaj języka…","Nie znaleziono języków."],
+  pt:["Pesquisar idioma…","Nenhum idioma encontrado."],ro:["Caută o limbă…","Nu a fost găsită nicio limbă."],
+  ru:["Поиск языка…","Языки не найдены."],sk:["Hľadať jazyk…","Nenašiel sa žiadny jazyk."],
+  sl:["Išči jezik…","Ni najdenega jezika."],sr:["Претражи језик…","Није пронађен ниједан језик."],
+  "sr-Cyrl":["Претражи језик…","Није пронађен ниједан језик."],
+  es:["Buscar idioma…","No se encontraron idiomas."],sv:["Sök språk…","Inga språk hittades."],
+  tr:["Dil ara…","Dil bulunamadı."],uk:["Шукати мову…","Мов не знайдено."]
+};
+
+function normalizeLanguageSearch(value) {
+  return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase();
+}
+
+function languageOptionName(option) {
+  return option.textContent.trim().replace(/^\p{Regional_Indicator}{2}\s*/u, "");
+}
+
+function refreshLanguagePicker() {
+  const locale = languageButton.value || fallbackSiteLanguage;
+  const labels = languagePickerLabels[locale] || languagePickerLabels.en;
+  languageSearch.placeholder = labels[0];
+  languageSearch.setAttribute("aria-label", labels[0].replace(/[.…]+$/u, ""));
+  languageNoResults.textContent = labels[1];
+  const selected = languageButton.selectedOptions[0];
+  if (selected) {
+    languageTrigger.querySelector(".language-picker-code").textContent = selected.value.toUpperCase();
+    languageTrigger.querySelector(".language-picker-name").textContent = languageOptionName(selected);
+    languageTrigger.setAttribute("aria-label", languageOptionName(selected) + " (" + selected.value.toUpperCase() + ")");
+  }
+  const englishNames = new Intl.DisplayNames(["en"], { type: "language" });
+  const query = normalizeLanguageSearch(languageSearch.value);
+  languageOptionsList.replaceChildren();
+  let visibleCount = 0;
+  Array.from(languageButton.options).forEach((option) => {
+    const name = languageOptionName(option);
+    let englishName = "";
+    try { englishName = englishNames.of(option.value) || ""; } catch (error) {}
+    const originalName = (option.dataset.nativeLabel || "").replace(/^\p{Regional_Indicator}{2}\s*/u, "");
+    const searchText = normalizeLanguageSearch([name, option.value, englishName, originalName].join(" "));
+    if (query && !searchText.includes(query)) return;
+    const item = document.createElement("button");
+    item.type = "button";
+    item.className = "language-picker-option";
+    item.setAttribute("role", "option");
+    item.setAttribute("aria-selected", String(option.value === languageButton.value));
+    item.innerHTML = '<span class="language-picker-code"></span><span class="language-picker-option-name"></span>';
+    item.querySelector(".language-picker-code").textContent = option.value.toUpperCase();
+    item.querySelector(".language-picker-option-name").textContent = name;
+    item.addEventListener("click", () => {
+      languageButton.value = option.value;
+      languageButton.dispatchEvent(new Event("change", { bubbles: true }));
+      closeLanguagePicker(true);
+    });
+    languageOptionsList.appendChild(item);
+    visibleCount++;
+  });
+  languageNoResults.hidden = visibleCount !== 0;
+}
+
+function openLanguagePicker() {
+  languageMenu.hidden = false;
+  languageTrigger.setAttribute("aria-expanded", "true");
+  languageSearch.setAttribute("aria-expanded", "true");
+  languageSearch.value = "";
+  refreshLanguagePicker();
+  languageSearch.focus();
+}
+
+function closeLanguagePicker(returnFocus = false) {
+  languageMenu.hidden = true;
+  languageTrigger.setAttribute("aria-expanded", "false");
+  languageSearch.setAttribute("aria-expanded", "false");
+  if (returnFocus) languageTrigger.focus();
+}
+
+languageTrigger.addEventListener("click", () => {
+  if (languageMenu.hidden) openLanguagePicker();
+  else closeLanguagePicker();
+});
+languageSearch.addEventListener("input", refreshLanguagePicker);
+languageSearch.addEventListener("keydown", (event) => {
+  const items = Array.from(languageOptionsList.querySelectorAll(".language-picker-option"));
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeLanguagePicker(true);
+  } else if (event.key === "ArrowDown" && items.length) {
+    event.preventDefault();
+    items[0].focus();
+  } else if (event.key === "Enter" && items.length) {
+    event.preventDefault();
+    items[0].click();
+  }
+});
+languagePicker.addEventListener("keydown", (event) => {
+  if (event.target.classList.contains("language-picker-option") && event.key === "Escape") {
+    event.preventDefault();
+    closeLanguagePicker(true);
+  }
+});
+document.addEventListener("pointerdown", (event) => {
+  if (!languagePicker.contains(event.target) && !languageMenu.hidden) closeLanguagePicker();
+});
+
+
 function detectBrowserLanguage() {
   const candidates = Array.isArray(navigator.languages) && navigator.languages.length
     ? navigator.languages
@@ -376,6 +531,7 @@ function setSiteLanguage(language, remember = false) {
   });
   languageButton.value = selectedLanguage;
   localizeLanguageOptions(selectedLanguage);
+  refreshLanguagePicker();
   const localizedTitles = {
     hr: "Video Prevoditelj — Svaki jezik. Svaki video.",
     en: "Video Prevoditelj — Every language. Every video.",
