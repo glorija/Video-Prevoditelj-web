@@ -137,7 +137,8 @@ function refreshLanguagePicker() {
     let englishName = "";
     try { englishName = englishNames.of(option.value) || ""; } catch (error) {}
     const originalName = (option.dataset.nativeLabel || "").replace(/^\p{Regional_Indicator}{2}\s*/u, "");
-    const searchText = normalizeLanguageSearch([name, option.value, englishName, originalName].join(" "));
+    const clarificationAliases = option.dataset.searchClarifications || "";
+    const searchText = normalizeLanguageSearch([name, option.value, englishName, originalName, clarificationAliases].join(" "));
     if (query && !searchText.includes(query)) return;
     const item = document.createElement("button");
     item.type = "button";
@@ -478,6 +479,11 @@ function localizeLanguageOptions(locale) {
       };
       const clarificationText = localizedClarifications[locale]?.[option.value]
         || (clarificationMatch ? clarificationMatch[2] : "");
+      // Search every localized clarification, not only the currently displayed one.
+      option.dataset.searchClarifications = Object.values(localizedClarifications)
+        .map((labels) => labels[option.value] || "")
+        .concat(clarificationMatch ? clarificationMatch[2] : "")
+        .join(" ");
       const clarification = clarificationText ? " " + clarificationText : "";
       let localizedName = "";
 
