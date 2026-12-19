@@ -239,6 +239,12 @@ function localizeLanguageOptions(locale) {
           ro: "(Roménia e Moldávia)",
           "sr-Cyrl": "(escrita cirílica)",
           sr: "(escrita latina)"
+        },
+        sv: {
+          nl: "(inklusive flamländska)",
+          ro: "(Rumänien och Moldavien)",
+          "sr-Cyrl": "(kyrillisk skrift)",
+          sr: "(latinsk skrift)"
         }
       };
       const clarificationText = localizedClarifications[locale]?.[option.value]
