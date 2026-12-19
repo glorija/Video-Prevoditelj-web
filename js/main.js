@@ -71,14 +71,13 @@ languageSearch.type = "search";
 languageSearch.className = "language-picker-search";
 languageSearch.autocomplete = "off";
 languageSearch.spellcheck = false;
-languageSearch.setAttribute("role", "combobox");
-languageSearch.setAttribute("aria-autocomplete", "list");
 languageSearch.setAttribute("aria-controls", "language-picker-options");
 languageSearch.setAttribute("aria-expanded", "false");
 const languageOptionsList = document.createElement("div");
 languageOptionsList.className = "language-picker-options";
 languageOptionsList.id = "language-picker-options";
 languageOptionsList.setAttribute("role", "listbox");
+languageOptionsList.setAttribute("aria-label", "Website languages");
 const languageNoResults = document.createElement("p");
 languageNoResults.className = "language-picker-empty";
 languageNoResults.hidden = true;
@@ -143,6 +142,7 @@ function refreshLanguagePicker() {
     item.type = "button";
     item.className = "language-picker-option";
     item.setAttribute("role", "option");
+    item.id = "language-option-" + option.value.replace(/[^a-z0-9-]/gi, "-");
     item.setAttribute("aria-selected", String(option.value === languageButton.value));
     item.innerHTML = '<span class="language-picker-code"></span><span class="language-picker-option-name"></span>';
     item.querySelector(".language-picker-code").textContent = option.value.toUpperCase();
@@ -192,11 +192,38 @@ languageSearch.addEventListener("keydown", (event) => {
     items[0].click();
   }
 });
-languagePicker.addEventListener("keydown", (event) => {
-  if (event.target.classList.contains("language-picker-option") && event.key === "Escape") {
+function focusLanguageOption(index) {
+  const items = Array.from(languageOptionsList.querySelectorAll(".language-picker-option"));
+  if (!items.length) return;
+  const targetIndex = Math.max(0, Math.min(index, items.length - 1));
+  items[targetIndex].focus();
+  items[targetIndex].scrollIntoView({ block: "nearest" });
+}
+
+languageOptionsList.addEventListener("keydown", (event) => {
+  const items = Array.from(languageOptionsList.querySelectorAll(".language-picker-option"));
+  const currentIndex = items.indexOf(event.target);
+  if (currentIndex < 0) return;
+  if (event.key === "ArrowDown") {
+    event.preventDefault();
+    focusLanguageOption(currentIndex + 1);
+  } else if (event.key === "ArrowUp") {
+    event.preventDefault();
+    if (currentIndex === 0) languageSearch.focus();
+    else focusLanguageOption(currentIndex - 1);
+  } else if (event.key === "Home") {
+    event.preventDefault();
+    focusLanguageOption(0);
+  } else if (event.key === "End") {
+    event.preventDefault();
+    focusLanguageOption(items.length - 1);
+  } else if (event.key === "Escape") {
     event.preventDefault();
     closeLanguagePicker(true);
   }
+});
+languagePicker.addEventListener("focusout", (event) => {
+  if (!languagePicker.contains(event.relatedTarget)) closeLanguagePicker();
 });
 document.addEventListener("pointerdown", (event) => {
   if (!languagePicker.contains(event.target) && !languageMenu.hidden) closeLanguagePicker();
