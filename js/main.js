@@ -138,6 +138,12 @@ function localizeLanguageOptions(locale) {
           "sr-Cyrl": "(κυριλλική γραφή)",
           sr: "(λατινική γραφή)"
         },
+        et: {
+          nl: "(sh flaami keel)",
+          ro: "(Rumeenia ja Moldova)",
+          "sr-Cyrl": "(kirillitsa)",
+          sr: "(ladina kiri)"
+        },
         sq: {
           nl: "(përfshirë gjuhën flamande)",
           ro: "(Rumania dhe Moldavia)",
